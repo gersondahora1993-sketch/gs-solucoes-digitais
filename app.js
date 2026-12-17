@@ -1,10 +1,10 @@
 const WA = "https://wa.me/5522997870184?text=";
 const items = [
-{c:"Food & Delivery",i:"🍔",t:"Delivery Hamburgueria / Lanchonete / Pizzaria",d:"Cardápio com fotos, carrinho, cupons, checkout no WhatsApp. Base pronta estilo iFood. Ex: BruceBurguer.",tech:["Flutter","WhatsApp","Cupons"],demo:"https://deliverybruce.gssolucoesdigitaisapp.com.br/"},
+{c:"Food & Delivery",i:"🍔",t:"Delivery Hamburgueria / Lanchonete / Pizzaria",d:"Cardápio com fotos, carrinho, cupons, checkout no WhatsApp. Base pronta estilo iFood.",tech:["Flutter","WhatsApp","Cupons"]},
 {c:"Food & Delivery",i:"🍦",t:"Sorveteria & Açaiteria",d:"Montagem de copos/potes, adicionais, tamanhos, entrega + retirada. Ideal p/ stories.",tech:["Flutter","PDV","Delivery"]},
 {c:"Food & Delivery",i:"🍰",t:"Confeitaria & Doceria",d:"Encomendas, catálogo, bolo no pote, festa. Pedido direto no WhatsApp.",tech:["Catálogo","WhatsApp","Encomendas"]},
 {c:"Food & Delivery",i:"🥖",t:"Padaria PDV",d:"Venda por KG/UN, caixa rápido, cupom térmico 58/80mm, PWA mobile-first.",tech:["PWA","Supabase","Cupom térmico"]},
-{c:"Varejo",i:"👗",t:"Loja de Roupas",d:"Variação cor/tamanho, estoque, vendas, dashboard + botão WhatsApp. Ex: Nyellen Fashion, Impera Modas.",tech:["React","Node","SQLite"],demo:"https://nyellenfashion.gssolucoesdigitaisapp.com.br/"},
+{c:"Varejo",i:"👗",t:"Loja de Roupas",d:"Variação cor/tamanho, estoque, vendas, dashboard + botão WhatsApp. Ex: Nyellen Fashion, Impera Modas.",tech:["React","Node","SQLite"]},
 {c:"Varejo",i:"🥫",t:"Supermercado PDV",d:"Frente de caixa rápido, código de barras, fiado, fechamento de caixa.",tech:["PDV","Estoque","Caixa"]},
 {c:"Varejo",i:"🧱",t:"Material de Construção",d:"Orçamento, venda por metro/unidade, entrega, contas a receber.",tech:["Orçamento","Entrega","Financeiro"]},
 {c:"Varejo",i:"🧴",t:"Loja de Utilidades",d:"Catálogo geral, promoções, multi-empresa. Plataforma SaaS pronta.",tech:["SaaS","Multi-loja","Promoções"]},
@@ -16,7 +16,7 @@ const items = [
 {c:"Fitness",i:"🏋️",t:"Personal Trainer",d:"Treinos A-E, avaliação IMC, evolução com gráficos, financeiro em PDF, 100% offline. Ex: GS Personal Pro.",tech:["Flutter","Offline","PDF"],demo:"https://gspersonalpro.gssolucoesdigitaisapp.com.br/"},
 {c:"Distribuidoras",i:"🍬",t:"Distribuidora de Doces",d:"Lotes, atacado por faixa, vendas, loja pública. Ex: EG Souza.",tech:["React","Atacado","Lotes"]},
 {c:"Distribuidoras",i:"🥤",t:"Depósito de Bebidas",d:"Estoque, engradados/retornáveis, rota de entrega, WhatsApp.",tech:["Estoque","Rota","WhatsApp"]},
-{c:"Distribuidoras",i:"🔥",t:"Depósito de Gás",d:"Pedido rápido, área de entrega, marketing automático com vídeo vertical 9x16. Ex: Hora do Gás.",tech:["Python","Vídeo Auto","Delivery"],demo:"https://horadogas.gssolucoesdigitaisapp.com.br/"},
+{c:"Distribuidoras",i:"🔥",t:"Depósito de Gás",d:"Pedido rápido, área de entrega, marketing automático com vídeo vertical 9x16.",tech:["Python","Vídeo Auto","Delivery"]},
 {c:"Serviços",i:"❄️",t:"Climatização / Ar-condicionado",d:"Ordem de serviço, orçamento visita, manutenção preventiva, garantia. Ex: ClimaGs.",tech:["OS","Orçamento","Agenda"],demo:"https://climags.gssolucoesdigitaisapp.com.br/"},
 {c:"Esporte",i:"📊",t:"Análise Esportiva",d:"Props NBA, futebol 104 ligas, Poisson, odds, dashboard live. Ex: GS Stats.",tech:["API ESPN","Probabilidades","Live"],demo:"https://gsstatspro.gssolucoesdigitaisapp.com.br/"},
 {c:"SaaS",i:"🏢",t:"Plataforma Comercial SaaS",d:"Multiempresa, super-admin + loja pública, billing/trial. Base p/ qualquer nicho.",tech:["SaaS","Postgres","Multi-tenant"]},

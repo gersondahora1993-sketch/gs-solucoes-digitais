@@ -43,18 +43,15 @@ Todos rodam em `gssolucoesdigitaisapp.com.br` (servidor 5.222.31.125), cada um n
 
 | Segmento | Sistema | URL |
 |---|---|---|
-| Delivery | BruceBurguer | https://deliverybruce.gssolucoesdigitaisapp.com.br/ |
-| Loja de Roupas | Nyellen Fashion | https://nyellenfashion.gssolucoesdigitaisapp.com.br/ |
 | Barbearia | BarberFlow | https://barbershop.gssolucoesdigitaisapp.com.br/ |
 | PetShop | PetShop Gestão | https://petshop.gssolucoesdigitaisapp.com.br/ |
 | Personal Trainer | GS Personal Pro | https://gspersonalpro.gssolucoesdigitaisapp.com.br/ |
-| Depósito de Gás | Hora do Gás | https://horadogas.gssolucoesdigitaisapp.com.br/ |
 | Climatização | ClimaGs | https://climags.gssolucoesdigitaisapp.com.br/ |
 | Análise Esportiva | GS Stats | https://gsstatspro.gssolucoesdigitaisapp.com.br/ |
 | Cobranças (SaaS) | Nexo | https://nexo.gssolucoesdigitaisapp.com.br/ |
 
 Cada card correspondente em `app.js` tem o campo `demo` e exibe o botão azul "Ver sistema ao vivo".
-Obs.: `salaoestetica.gssolucoesdigitaisapp.com.br` existe no DNS mas serve o BarberFlow com certificado inválido — não foi linkado.
+Obs.: Delivery (`deliverybruce`), Loja de Roupas (`nyellenfashion`) e Gás (`horadogas`) são sites pessoais — os subdomínios existem, mas não ficam linkados no portfólio. `salaoestetica.gssolucoesdigitaisapp.com.br` existe no DNS mas serve o BarberFlow com certificado inválido — não foi linkado.
 
 ## Rodar local
 
