@@ -39,11 +39,22 @@ A      petshop 5.222.31.125
 
 ## Demos ao vivo
 
-| Segmento | URL |
-|---|---|
-| 🐾 PetShop (gestão completa) | https://petshop.gssolucoesdigitaisapp.com.br/ |
+Todos rodam em `gssolucoesdigitaisapp.com.br` (servidor 5.222.31.125), cada um no seu subdomínio:
 
-O card do PetShop no site aponta direto para o sistema em produção (botão azul "Ver sistema ao vivo").
+| Segmento | Sistema | URL |
+|---|---|---|
+| Delivery | BruceBurguer | https://deliverybruce.gssolucoesdigitaisapp.com.br/ |
+| Loja de Roupas | Nyellen Fashion | https://nyellenfashion.gssolucoesdigitaisapp.com.br/ |
+| Barbearia | BarberFlow | https://barbershop.gssolucoesdigitaisapp.com.br/ |
+| PetShop | PetShop Gestão | https://petshop.gssolucoesdigitaisapp.com.br/ |
+| Personal Trainer | GS Personal Pro | https://gspersonalpro.gssolucoesdigitaisapp.com.br/ |
+| Depósito de Gás | Hora do Gás | https://horadogas.gssolucoesdigitaisapp.com.br/ |
+| Climatização | ClimaGs | https://climags.gssolucoesdigitaisapp.com.br/ |
+| Análise Esportiva | GS Stats | https://gsstatspro.gssolucoesdigitaisapp.com.br/ |
+| Cobranças (SaaS) | Nexo | https://nexo.gssolucoesdigitaisapp.com.br/ |
+
+Cada card correspondente em `app.js` tem o campo `demo` e exibe o botão azul "Ver sistema ao vivo".
+Obs.: `salaoestetica.gssolucoesdigitaisapp.com.br` existe no DNS mas serve o BarberFlow com certificado inválido — não foi linkado.
 
 ## Rodar local
 
