@@ -3,9 +3,29 @@
 Site estático de divulgação: **+20 sistemas prontos** com demonstração via WhatsApp.
 Feito para vender no WhatsApp, Instagram e TikTok.
 
-🌐 Demo local: `http://localhost:8080`
+🌐 Produção: https://gssolucoesdigitaisapp.com.br/ (GitHub Pages + domínio próprio)
+🌐 Fallback: https://gersondahora1993-sketch.github.io/gs-solucoes-digitais/ (redireciona p/ o domínio)
+🔧 Local: `http://localhost:8080`
 📲 WhatsApp: https://wa.me/5522997870184
 📸 Instagram: https://instagram.com/gs.devbr
+
+## URLs e domínio (padrão do projeto)
+
+- **Portfólio (apex):** `https://gssolucoesdigitaisapp.com.br` → arquivo `CNAME` + GitHub Pages
+- **Cada segmento/sistema tem subdomínio próprio:** `https://<segmento>.gssolucoesdigitaisapp.com.br/`
+- Demo do PetShop: `https://petshop.gssolucoesdigitaisapp.com.br/`
+
+DNS no Registro.br (zona `gssolucoesdigitaisapp.com.br`):
+
+```
+A      @       185.199.108.153
+A      @       185.199.109.153
+A      @       185.199.110.153
+A      @       185.199.111.153
+CNAME  www     gersondahora1993-sketch.github.io
+A      petshop 5.222.31.125
+# opcional: A * 5.222.31.125  → novos segmentos resolvem sozinhos
+```
 
 ## Estrutura
 
@@ -46,10 +66,12 @@ Ou arraste a pasta para Vercel / Netlify para ganhar link público.
 
 Lojas de roupas, academia, personal, lava jato, estética automotiva, barbearia, delivery (hamburgueria, lanchonete, pizzaria, sorveteria, açaiteria), distribuidora de doces, depósito de bebidas e gás, padaria, peças, supermercado, material de construção, confeitaria, utilidades, climatização e mais.
 
-## Deploy grátis (2 min)
+## Deploy
 
-1. Crie conta em vercel.com ou netlify.com
-2. Suba este repo / arraste a pasta
-3. Cole o link na bio do Instagram/TikTok
+Hospedado no GitHub Pages a partir da branch `main` (pasta `/`), com domínio próprio `gssolucoesdigitaisapp.com.br` (arquivo `CNAME`).
+
+1. `git push origin main` → Pages rebuilda sozinho
+2. Domínio próprio configurado em Settings > Pages + DNS no Registro.br (tabela acima)
+3. Para cada novo segmento, publique em `<segmento>.gssolucoesdigitaisapp.com.br` e adicione o link no campo `demo` do item em `app.js`
 
 © 2026 GS Soluções Digitais
