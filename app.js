@@ -10,6 +10,7 @@ const items = [
 {c:"Varejo",i:"🧴",t:"Loja de Utilidades",d:"Catálogo geral, promoções, multi-empresa. Plataforma SaaS pronta.",tech:["SaaS","Multi-loja","Promoções"]},
 {c:"Varejo",i:"🔩",t:"Loja de Peças em Geral",d:"Busca por peça/compatibilidade, orçamento, fiado, lucro por venda.",tech:["React","Supabase","Orçamento"]},
 {c:"Beleza",i:"💈",t:"Barbearia",d:"Agendamento online, fila, comissão barbeiro, lembrete no WhatsApp.",tech:["Node","Agendamento","WhatsApp"]},
+{c:"Pet",i:"🐾",t:"PetShop — Gestão Completa",d:"Cadastro de tutores e pets, agenda de banho e tosa, vacinas com controle de reforço, prontuário veterinário, hospedagem e dashboard em tempo real. Multiempresa.",tech:["React","Agenda","Vacinas"],demo:"https://petshop.gssolucoesdigitaisapp.com.br/"},
 {c:"Automotivo",i:"🚗",t:"Lava Jato & Estética Automotiva",d:"Check-in/out com fotos ANTES/DURANTE/DEPOIS, acompanhamento realtime p/ cliente + financeiro.",tech:["Next.js","Supabase","Fotos"]},
 {c:"Fitness",i:"💪",t:"Academia",d:"Planos, matrícula, catraca, avaliação, financeiro recorrente.",tech:["Gestão","Planos","Financeiro"]},
 {c:"Fitness",i:"🏋️",t:"Personal Trainer",d:"Treinos A-E, avaliação IMC, evolução com gráficos, financeiro em PDF, 100% offline.",tech:["Flutter","Offline","PDF"]},
@@ -20,7 +21,7 @@ const items = [
 {c:"Esporte",i:"📊",t:"Análise Esportiva",d:"Props NBA, futebol 104 ligas, Poisson, odds, dashboard live.",tech:["API ESPN","Probabilidades","Live"]},
 {c:"SaaS",i:"🏢",t:"Plataforma Comercial SaaS",d:"Multiempresa, super-admin + loja pública, billing/trial. Base p/ qualquer nicho.",tech:["SaaS","Postgres","Multi-tenant"]},
 ];
-const cats = ["Todos","Food & Delivery","Varejo","Beleza","Automotivo","Fitness","Distribuidoras","Serviços","Esporte","SaaS"];
+const cats = ["Todos","Food & Delivery","Varejo","Beleza","Pet","Automotivo","Fitness","Distribuidoras","Serviços","Esporte","SaaS"];
 const grid=document.getElementById('grid'), filters=document.getElementById('filters');
 let active="Todos";
 function renderFilters(){
@@ -36,12 +37,12 @@ function render(){
   grid.innerHTML="";
   items.filter(x=>active==="Todos"||x.c===active).forEach(s=>{
     const el=document.createElement('div'); el.className="card";
-    el.innerHTML=`<div class="icon">${s.i}</div><h3>${s.t}</h3><p>${s.d}</p><div class="tags">${s.tech.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn btn-wa" target="_blank" href="${WA+encodeURIComponent('Olá! Quero demonstração do sistema: '+s.t)}">Pedir demonstração</a>`;
+    el.innerHTML=`<div class="icon">${s.i}</div><h3>${s.t}</h3><p>${s.d}</p><div class="tags">${s.tech.map(t=>`<span>${t}</span>`).join('')}</div>${s.demo?`<a class="btn btn-live" target="_blank" href="${s.demo}">🌐 Ver sistema ao vivo</a>`:""}<a class="btn ${s.demo?"ghost":"btn-wa"}" target="_blank" href="${WA+encodeURIComponent('Olá! Quero demonstração do sistema: '+s.t)}">${s.demo?"Falar no WhatsApp":"Pedir demonstração"}</a>`;
     grid.appendChild(el);
   });
 }
 renderFilters();render();
-document.getElementById('track').innerHTML = "🍔 DELIVERY &nbsp;•&nbsp; 💈 BARBEARIA &nbsp;•&nbsp; 🚗 LAVA JATO &nbsp;•&nbsp; 👗 LOJA DE ROUPAS &nbsp;•&nbsp; 🏋️ PERSONAL &nbsp;•&nbsp; 🥖 PADARIA &nbsp;•&nbsp; 🍬 DISTRIBUIDORA &nbsp;•&nbsp; 🔥 DEPÓSITO DE GÁS &nbsp;•&nbsp; 📊 ANÁLISE ESPORTIVA &nbsp;•&nbsp; ❄️ CLIMATIZAÇÃO &nbsp;•&nbsp; ".repeat(3);
+document.getElementById('track').innerHTML = "🍔 DELIVERY &nbsp;•&nbsp; 💈 BARBEARIA &nbsp;•&nbsp; 🚗 LAVA JATO &nbsp;•&nbsp; 👗 LOJA DE ROUPAS &nbsp;•&nbsp; 🐾 PETSHOP &nbsp;•&nbsp; 🏋️ PERSONAL &nbsp;•&nbsp; 🥖 PADARIA &nbsp;•&nbsp; 🍬 DISTRIBUIDORA &nbsp;•&nbsp; 🔥 DEPÓSITO DE GÁS &nbsp;•&nbsp; 📊 ANÁLISE ESPORTIVA &nbsp;•&nbsp; ❄️ CLIMATIZAÇÃO &nbsp;•&nbsp; ".repeat(3);
 document.getElementById('copyBio').onclick=()=>{
   const bio="⚡ GS Soluções Digitais\n🚀 Sistemas p/ delivery, loja, barbearia, lava jato, academia e + \n📲 Demonstração gratuita 👇\nhttps://wa.me/5522997870184";
   navigator.clipboard.writeText(bio); alert("Bio copiada! Cola no Instagram/TikTok.");

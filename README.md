@@ -17,6 +17,14 @@ Feito para vender no WhatsApp, Instagram e TikTok.
 └── logo.png    → logo + favicon
 ```
 
+## Demos ao vivo
+
+| Segmento | URL |
+|---|---|
+| 🐾 PetShop (gestão completa) | https://petshop.gssolucoesdigitaisapp.com.br/ |
+
+O card do PetShop no site aponta direto para o sistema em produção (botão azul "Ver sistema ao vivo").
+
 ## Rodar local
 
 ```powershell
