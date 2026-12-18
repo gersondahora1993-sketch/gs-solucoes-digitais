@@ -1,50 +1,109 @@
 const WA = "https://wa.me/5522997870184?text=";
-const items = [
-{c:"Food & Delivery",i:"🍔",t:"Delivery Hamburgueria / Lanchonete / Pizzaria",d:"Cardápio com fotos, carrinho, cupons, checkout no WhatsApp. Base pronta estilo iFood.",tech:["Flutter","WhatsApp","Cupons"]},
-{c:"Food & Delivery",i:"🍦",t:"Sorveteria & Açaiteria",d:"Montagem de copos/potes, adicionais, tamanhos, entrega + retirada. Ideal p/ stories.",tech:["Flutter","PDV","Delivery"]},
-{c:"Food & Delivery",i:"🍰",t:"Confeitaria & Doceria",d:"Encomendas, catálogo, bolo no pote, festa. Pedido direto no WhatsApp.",tech:["Catálogo","WhatsApp","Encomendas"]},
-{c:"Food & Delivery",i:"🥖",t:"Padaria PDV",d:"Venda por KG/UN, caixa rápido, cupom térmico 58/80mm, PWA mobile-first.",tech:["PWA","Supabase","Cupom térmico"]},
-{c:"Varejo",i:"👗",t:"Loja de Roupas",d:"Variação cor/tamanho, estoque, vendas, dashboard + botão WhatsApp. Ex: Nyellen Fashion, Impera Modas.",tech:["React","Node","SQLite"]},
-{c:"Varejo",i:"🥫",t:"Supermercado PDV",d:"Frente de caixa rápido, código de barras, fiado, fechamento de caixa.",tech:["PDV","Estoque","Caixa"]},
-{c:"Varejo",i:"🧱",t:"Material de Construção",d:"Orçamento, venda por metro/unidade, entrega, contas a receber.",tech:["Orçamento","Entrega","Financeiro"]},
-{c:"Varejo",i:"🧴",t:"Loja de Utilidades",d:"Catálogo geral, promoções, multi-empresa. Plataforma SaaS pronta.",tech:["SaaS","Multi-loja","Promoções"]},
-{c:"Varejo",i:"🔩",t:"Loja de Peças em Geral",d:"Busca por peça/compatibilidade, orçamento, fiado, lucro por venda.",tech:["React","Supabase","Orçamento"]},
-{c:"Beleza",i:"💈",t:"Barbearia",d:"Agendamento online, fila, comissão barbeiro, lembrete no WhatsApp. Ex: BarberFlow.",tech:["Node","Agendamento","WhatsApp"],demo:"https://barbershop.gssolucoesdigitaisapp.com.br/"},
-{c:"Pet",i:"🐾",t:"PetShop — Gestão Completa",d:"Cadastro de tutores e pets, agenda de banho e tosa, vacinas com controle de reforço, prontuário veterinário, hospedagem e dashboard em tempo real. Multiempresa.",tech:["React","Agenda","Vacinas"],demo:"https://petshop.gssolucoesdigitaisapp.com.br/"},
-{c:"Automotivo",i:"🚗",t:"Lava Jato & Estética Automotiva",d:"Check-in/out com fotos ANTES/DURANTE/DEPOIS, acompanhamento realtime p/ cliente + financeiro.",tech:["Next.js","Supabase","Fotos"]},
-{c:"Fitness",i:"💪",t:"Academia",d:"Planos, matrícula, catraca, avaliação, financeiro recorrente.",tech:["Gestão","Planos","Financeiro"]},
-{c:"Fitness",i:"🏋️",t:"Personal Trainer",d:"Treinos A-E, avaliação IMC, evolução com gráficos, financeiro em PDF, 100% offline. Ex: GS Personal Pro.",tech:["Flutter","Offline","PDF"],demo:"https://gspersonalpro.gssolucoesdigitaisapp.com.br/"},
-{c:"Distribuidoras",i:"🍬",t:"Distribuidora de Doces",d:"Lotes, atacado por faixa, vendas, loja pública. Ex: EG Souza.",tech:["React","Atacado","Lotes"]},
-{c:"Distribuidoras",i:"🥤",t:"Depósito de Bebidas",d:"Estoque, engradados/retornáveis, rota de entrega, WhatsApp.",tech:["Estoque","Rota","WhatsApp"]},
-{c:"Distribuidoras",i:"🔥",t:"Depósito de Gás",d:"Pedido rápido, área de entrega, marketing automático com vídeo vertical 9x16.",tech:["Python","Vídeo Auto","Delivery"]},
-{c:"Serviços",i:"❄️",t:"Climatização / Ar-condicionado",d:"Ordem de serviço, orçamento visita, manutenção preventiva, garantia. Ex: ClimaGs.",tech:["OS","Orçamento","Agenda"],demo:"https://climags.gssolucoesdigitaisapp.com.br/"},
-{c:"Esporte",i:"📊",t:"Análise Esportiva",d:"Props NBA, futebol 104 ligas, Poisson, odds, dashboard live. Ex: GS Stats.",tech:["API ESPN","Probabilidades","Live"],demo:"https://gsstatspro.gssolucoesdigitaisapp.com.br/"},
-{c:"SaaS",i:"🏢",t:"Plataforma Comercial SaaS",d:"Multiempresa, super-admin + loja pública, billing/trial. Base p/ qualquer nicho.",tech:["SaaS","Postgres","Multi-tenant"]},
-{c:"SaaS",i:"💬",t:"Nexo — Cobranças Automáticas",d:"Gestão de clientes, planos e mensalidades com régua de cobrança automática via WhatsApp, KPIs de receita/atraso e monitoramento online. Ex: Nexo.",tech:["Node","SQLite","WhatsApp"],demo:"https://nexo.gssolucoesdigitaisapp.com.br/"},
+
+// Dados dos projetos/segmentos - estrutura tipada com preview, title, description, detailsUrl
+const projects = [
+  // Segmentos com dashboards ativos (subdomínios)
+  {c:"Beleza", i:"💈", title:"BarberFlow", desc:"Dashboard de agendamento, fila de espera e comissão para barbeiros com lembrete automático no WhatsApp. Controle de horário e lucratividade em tempo real.", tech:["Node","Agendamento","WhatsApp"], preview:"logistica", details:"https://barbershop.gssolucoesdigitaisapp.com.br/"},
+  {c:"Pet", i:"🐾", title:"PetShop Gestão", desc:"Cadastro de tutores e pets, agenda de banho e tosa, vacinas com controle de reforço, prontuário veterinário e dashboard em tempo real. Multiempresa.", tech:["React","Agenda","Vacinas"], preview:"estoque", details:"https://petshop.gssolucoesdigitaisapp.com.br/"},
+  {c:"Fitness", i:"💪", title:"GS Personal Pro", desc:"App para Personal e Instrutor de Academia: planos, matrícula, avaliação IMC, evolução com gráficos, financeiro em PDF, 100% offline.", tech:["Flutter","Offline","PDF"], preview:"financeiro", details:"https://gspersonalpro.gssolucoesdigitaisapp.com.br/"},
+  {c:"Serviços", i:"❄️", title:"ClimaGs", desc:"Ordem de serviço, orçamento visita, manutenção preventiva e garantia. Controle de Ordens e agenda de manutenção preventiva para empresas de climatização.", tech:["OS","Orçamento","Agenda"], preview:"logistica", details:"https://climags.gssolucoesdigitaisapp.com.br/"},
+  {c:"Esporte", i:"📊", title:"GS Stats", desc:"Props NBA, futebol 104 ligas, Poisson, odds, dashboard live. Probabilidades e live stats para análise esportiva com dados em tempo real.", tech:["API ESPN","Probabilidades","Live"], preview:"marketing", details:"https://gsstatspro.gssolucoesdigitaisapp.com.br/"},
+  {c:"SaaS", i:"💬", title:"Nexo", desc:"Gestão de clientes, planos e mensalidades com régua de cobrança automática via WhatsApp, KPIs de receita/atraso e monitoramento online.", tech:["Node","SQLite","WhatsApp"], preview:"compras", details:"https://nexo.gssolucoesdigitaisapp.com.br/"},
+
+  // Portfólio original (sem link ao vivo, apenas WhatsApp)
+  {c:"Food & Delivery", i:"🍔", title:"Delivery Hamburgueria / Lanchonete / Pizzaria", desc:"Cardápio com fotos, carrinho, cupons, checkout no WhatsApp. Base pronta estilo iFood.", tech:["Flutter","WhatsApp","Cupons"]},
+  {c:"Food & Delivery", i:"🍦", title:"Sorveteria & Açaiteria", desc:"Montagem de copos/potes, adicionais, tamanhos, entrega + retirada. Ideal para stories.", tech:["Flutter","PDV","Delivery"]},
+  {c:"Food & Delivery", i:"🍰", title:"Confeitaria & Doceria", desc:"Encomendas, catálogo, bolo no pote, festa. Pedido direto no WhatsApp.", tech:["Catálogo","WhatsApp","Encomendas"]},
+  {c:"Food & Delivery", i:"🥖", title:"Padaria PDV", desc:"Venda por KG/UN, caixa rápido, cupom térmico 58/80mm, PWA mobile-first.", tech:["PWA","Supabase","Cupom térmico"]},
+  {c:"Varejo", i:"👗", title:"Loja de Roupas", desc:"Variação cor/tamanho, estoque, vendas, dashboard + botão WhatsApp. Ex: Nyellen Fashion, Impera Modas.", tech:["React","Node","SQLite"]},
+  {c:"Varejo", i:"🥫", title:"Supermercado PDV", desc:"Frente de caixa rápido, código de barras, fiado, fechamento de caixa.", tech:["PDV","Estoque","Caixa"]},
+  {c:"Varejo", i:"🧱", title:"Material de Construção", desc:"Orçamento, venda por metro/unidade, entrega, contas a receber.", tech:["Orçamento","Entrega","Financeiro"]},
+  {c:"Varejo", i:"🧴", title:"Loja de Utilidades", desc:"Catálogo geral, promoções, multi-empresa. Plataforma SaaS pronta.", tech:["SaaS","Multi-loja","Promoções"]},
+  {c:"Varejo", i:"🔩", title:"Loja de Peças em Geral", desc:"Busca por peça/compatibilidade, orçamento, fiado, lucro por venda.", tech:["React","Supabase","Orçamento"]},
+  {c:"Automotivo", i:"🚗", title:"Lava Jato & Estética Automotiva", desc:"Check-in/out com fotos ANTES/DURANTE/DEPOIS, acompanhamento realtime p/ cliente + financeiro.", tech:["Next.js","Supabase","Fotos"]},
+  {c:"Fitness", i:"🏋️", title:"Personal Trainer", desc:"Treinos A-E, avaliação IMC, evolução com gráficos, financeiro em PDF, 100% offline.", tech:["Flutter","Offline","PDF"]},
+  {c:"Distribuidoras", i:"🍬", title:"Distribuidora de Doces", desc:"Lotes, atacado por faixa, vendas, loja pública. Ex: EG Souza.", tech:["React","Atacado","Lotes"]},
+  {c:"Distribuidoras", i:"🥤", title:"Depósito de Bebidas", desc:"Estoque, engradados/retornáveis, rota de entrega, WhatsApp.", tech:["Estoque","Rota","WhatsApp"]},
+  {c:"Distribuidoras", i:"🔥", title:"Depósito de Gás", desc:"Pedido rápido, área de entrega, marketing automático com vídeo vertical 9x16.", tech:["Python","Vídeo Auto","Delivery"]},
+  {c:"Serviços", i:"❄️", title:"Climatização / Ar-condicionado", desc:"Ordem de serviço, orçamento visita, manutenção preventiva, garantia.", tech:["OS","Orçamento","Agenda"]},
+  {c:"Esporte", i:"📊", title:"Análise Esportiva", desc:"Props NBA, futebol 104 ligas, Poisson, odds, dashboard live.", tech:["API ESPN","Probabilidades","Live"]},
 ];
+
+// Categorias para filtros (mantendo compatidade)
 const cats = ["Todos","Food & Delivery","Varejo","Beleza","Pet","Automotivo","Fitness","Distribuidoras","Serviços","Esporte","SaaS"];
-const grid=document.getElementById('grid'), filters=document.getElementById('filters');
-let active="Todos";
+
+// Elementos do DOM
+const grid = document.getElementById('grid');
+const filters = document.getElementById('filters');
+let active = "Todos";
+
+// Renderiza filtros
 function renderFilters(){
   filters.innerHTML="";
   cats.forEach(c=>{
-    const b=document.createElement('button');
-    b.textContent=c; if(c===active)b.classList.add('on');
-    b.onclick=()=>{active=c;renderFilters();render()};
+    const b = document.createElement('button');
+    b.textContent = c;
+    if(c === active) b.classList.add('on');
+    b.onclick = () => {
+      active = c;
+      renderFilters();
+      render();
+    };
     filters.appendChild(b);
   });
 }
+
+// Renderiza cards - NOVO FORMATO
 function render(){
-  grid.innerHTML="";
-  items.filter(x=>active==="Todos"||x.c===active).forEach(s=>{
-    const el=document.createElement('div'); el.className="card";
-    el.innerHTML=`<div class="icon">${s.i}</div><h3>${s.t}</h3><p>${s.d}</p><div class="tags">${s.tech.map(t=>`<span>${t}</span>`).join('')}</div>${s.demo?`<a class="btn btn-live" target="_blank" href="${s.demo}">🌐 Ver sistema ao vivo</a>`:""}<a class="btn ${s.demo?"ghost":"btn-wa"}" target="_blank" href="${WA+encodeURIComponent('Olá! Quero demonstração do sistema: '+s.t)}">${s.demo?"Falar no WhatsApp":"Pedir demonstração"}</a>`;
+  grid.innerHTML = "";
+  const filtered = active === "Todos"
+    ? projects
+    : projects.filter(x => x.c === active);
+
+  filtered.forEach(s => {
+    // Determinar classe de preview e ícone baseado na categoria
+    let previewClass = "card-logistica";
+    let previewIcon = "📊";
+    if (s.c === "Beleza") { previewClass = "card-logistica"; previewIcon = "💈"; }
+    else if (s.c === "Pet") { previewClass = "card-estoque"; previewIcon = "🐾"; }
+    else if (s.c === "Fitness" && s.t.includes("Personal")) { previewClass = "card-financeiro"; previewIcon = "💪"; }
+    else if (s.c === "Automotivo") { previewClass = "card-logistica"; previewIcon = "🚗"; }
+    else if (s.c === "Distribuidoras") { previewClass = "card-compras"; previewIcon = "📦"; }
+    else if (s.c === "Esporte") { previewClass = "card-marketing"; previewIcon = "📈"; }
+    else if (s.c === "SaaS" && s.t.includes("Nexo")) { previewClass = "card-compras"; previewIcon = "💬"; }
+
+    // Se tem detailsUrl, usa botão "Ver detalhes"; senão, botão WhatsApp
+    const hasDetails = !!s.details;
+    const btnHtml = hasDetails
+      ? `<a class="btn btn-indigo w-100" href="${s.details}" style="justify-content:center;">Ver detalhes <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>`
+      : `<a class="btn ${s.demo?"ghost":"btn-wa"} w-100" target="_blank" href="${WA+encodeURIComponent('Olá! Quero demonstração do sistema: '+s.t)}">${s.demo?"Falar no WhatsApp":"Pedir demonstração"}</a>`;
+
+    const el = document.createElement('div');
+    el.className = `project-card ${previewClass}`;
+    el.innerHTML = `
+      <div class="preview">
+        <span>${previewIcon}</span>
+      </div>
+      <div class="body">
+        <h3 class="title">${s.title}</h3>
+        <p class="desc">${s.desc}</p>
+      </div>
+      <div class="footer">
+        ${btnHtml}
+      </div>
+    `;
     grid.appendChild(el);
   });
 }
-renderFilters();render();
-document.getElementById('track').innerHTML = "🍔 DELIVERY &nbsp;•&nbsp; 💈 BARBEARIA &nbsp;•&nbsp; 🚗 LAVA JATO &nbsp;•&nbsp; 👗 LOJA DE ROUPAS &nbsp;•&nbsp; 🐾 PETSHOP &nbsp;•&nbsp; 🏋️ PERSONAL &nbsp;•&nbsp; 🥖 PADARIA &nbsp;•&nbsp; 🍬 DISTRIBUIDORA &nbsp;•&nbsp; 🔥 DEPÓSITO DE GÁS &nbsp;•&nbsp; 📊 ANÁLISE ESPORTIVA &nbsp;•&nbsp; ❄️ CLIMATIZAÇÃO &nbsp;•&nbsp; ".repeat(3);
-document.getElementById('copyBio').onclick=()=>{
-  const bio="⚡ GS Soluções Digitais\n🚀 Sistemas p/ delivery, loja, barbearia, lava jato, academia e + \n📲 Demonstração gratuita 👇\nhttps://wa.me/5522997870184";
+
+renderFilters();
+render();
+
+// Marquee inicial - apenas texto dos categorias ativas
+document.getElementById('track').innerHTML = "💈 BARBEARIA &nbsp;•&nbsp; 🐾 PETSHOP &nbsp;•&nbsp; 💪 PERSONAL &nbsp;•&nbsp; ❄️ CLIMA &nbsp;•&nbsp; 📊 ESPORTE &nbsp;•&nbsp; ".repeat(2);
+
+// Botão copiar bio
+document.getElementById('copyBio').onclick = () => {
+  const bio = "⚡ GS Soluções Digitais\n🚀 Dashboards p/ gestão, loja, barbearia, pet e + \n📲 Demonstração gratuita 👇\nhttps://gssolucoesdigitaisapp.com.br";
   navigator.clipboard.writeText(bio); alert("Bio copiada! Cola no Instagram/TikTok.");
 };
