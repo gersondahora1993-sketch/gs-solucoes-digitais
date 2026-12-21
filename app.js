@@ -4,6 +4,7 @@ const WA = "https://wa.me/5522997870184?text=";
 const projects = [
   // Segmentos com dashboards ativos (subdomínios)
   {c:"Beleza", i:"💈", title:"BarberFlow", desc:"Dashboard de agendamento, fila de espera e comissão para barbeiros com lembrete automático no WhatsApp. Controle de horário e lucratividade em tempo real.", tech:["Node","Agendamento","WhatsApp"], preview:"logistica", details:"https://barbershop.gssolucoesdigitaisapp.com.br/"},
+  {c:"Beleza", i:"💈", title:"Salão de Estética", desc:"Serviços de beleza e estética avançada com agendamento online, controle de agenda e histórico de clientes. Integração WhatsApp para confirmação de consultas.", tech:["Node","Agendamento","WhatsApp"], preview:"logistica", details:"https://salaoestetica.gssolucoesdigitaisapp.com.br/"},
   {c:"Pet", i:"🐾", title:"PetShop Gestão", desc:"Cadastro de tutores e pets, agenda de banho e tosa, vacinas com controle de reforço, prontuário veterinário e dashboard em tempo real. Multiempresa.", tech:["React","Agenda","Vacinas"], preview:"estoque", details:"https://petshop.gssolucoesdigitaisapp.com.br/"},
   {c:"Fitness", i:"💪", title:"GS Personal Pro", desc:"App para Personal e Instrutor de Academia: planos, matrícula, avaliação IMC, evolução com gráficos, financeiro em PDF, 100% offline.", tech:["Flutter","Offline","PDF"], preview:"financeiro", details:"https://gspersonalpro.gssolucoesdigitaisapp.com.br/"},
   {c:"Serviços", i:"❄️", title:"ClimaGs", desc:"Ordem de serviço, orçamento visita, manutenção preventiva e garantia. Controle de Ordens e agenda de manutenção preventiva para empresas de climatização.", tech:["OS","Orçamento","Agenda"], preview:"logistica", details:"https://climags.gssolucoesdigitaisapp.com.br/"},
@@ -29,7 +30,7 @@ const projects = [
   {c:"Esporte", i:"📊", title:"Análise Esportiva", desc:"Props NBA, futebol 104 ligas, Poisson, odds, dashboard live.", tech:["API ESPN","Probabilidades","Live"]},
 ];
 
-// Categorias para filtros (mantendo compatidade)
+// Categorias para filtros (mantendo compatibilidade)
 const cats = ["Todos","Food & Delivery","Varejo","Beleza","Pet","Automotivo","Fitness","Distribuidoras","Serviços","Esporte","SaaS"];
 
 // Elementos do DOM
@@ -99,7 +100,7 @@ function render(){
 renderFilters();
 render();
 
-// Marquee inicial - apenas texto dos categorias ativas
+// Marquee inicial - apenas texto das categorias ativas
 document.getElementById('track').innerHTML = "💈 BARBEARIA &nbsp;•&nbsp; 🐾 PETSHOP &nbsp;•&nbsp; 💪 PERSONAL &nbsp;•&nbsp; ❄️ CLIMA &nbsp;•&nbsp; 📊 ESPORTE &nbsp;•&nbsp; ".repeat(2);
 
 // Botão copiar bio
