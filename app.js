@@ -13,10 +13,12 @@ const projects = [
 
   // Portfólio original (sem link ao vivo, apenas WhatsApp)
   { c:"Food & Delivery", i:"🍔", title:"Delivery Hamburgueria / Lanchonete / Pizzaria", desc:"Cardápio com fotos, carrinho, cupons, checkout no WhatsApp. Base pronta estilo iFood.", tech:["Flutter","WhatsApp","Cupons"]},
-  { c:"Food & Delivery", i:"🍦", title:"Sorveteria & Açaíteria", desc:"Montagem de copos/potes, adicionais, tamanhos, entrega + retirada. Ideal para stories. Gestão integrada.", tech:["Flutter","PDV","Delivery"], preview:"delivery", details:"https://sorveteria.gssolucoesdigitaisapp.com.br/"},
+  { c:"Food & Delivery", i:"🍦", title:"Saborgest - Cardápio Digital", desc:"Cardápio digital e delivery para lanchonete/pizzaria com gestão de pedidos e integração WhatsApp.", tech:["Flutter","PDV","Delivery"], preview:"delivery", details:"https://saborgest.gssolucoesdigitaisapp.com.br/"},
+ { c:"Food & Delivery", i:"🍦", title:"Sorveteria & Açaíteria", desc:"Montagem de copos/potes, adicionais, tamanhos, entrega + retirada. Ideal para stories. Gestão integrada.", tech:["Flutter","PDV","Delivery"], preview:"delivery", details:"https://sorveteria.gssolucoesdigitaisapp.com.br/"},
   { c:"Food & Delivery", i:"🍰", title:"Confeitaria & Doceria", desc:"Encomendas, catálogo, bolo no pote, festa. Pedido direto no WhatsApp.", tech:["Catálogo","WhatsApp","Encomendas"]},
   { c:"Food & Delivery", i:"🥖", title:"Padaria PDV", desc:"Venda por KG/UN, caixa rápido, cupom térmico 58/80mm, PWA mobile-first.", tech:["PWA","Supabase","Cupom térmico"]},
   { c:"Varejo", i:"👗", title:"Loja de Roupas", desc:"Variação cor/tamanho, estoque, vendas, dashboard + botão WhatsApp. Ex: Nyellen Fashion, Impera Modas.", tech:["React","Node","SQLite"]},
+  { c:"Varejo", i:"👗", title:"Gestão Loja de Roupas", desc:"Painel de controle para gestão de estoque, vendas, clientes e fidelidade. Integração WhatsApp para promoções e pós-venda.", tech:["React","Node","SQLite"], preview:"estoque", details:"https://gestaolojaderoupas.gssolucoesdigitaisapp.com.br/"},
   { c:"Varejo", i:"🥫", title:"Supermercado PDV", desc:"Frente de caixa rápido, código de barras, fiado, fechamento de caixa.", tech:["PDV","Estoque","Caixa"]},
   { c:"Varejo", i:"🧱", title:"Material de Construção", desc:"Orçamento, venda por metro/unidade, entrega, contas a receber.", tech:["Orçamento","Entrega","Financeiro"]},
   { c:"Varejo", i:"🧴", title:"Loja de Utilidades", desc:"Catálogo geral, promoções, multi-empresa. Plataforma SaaS pronta.", tech:["SaaS","Multi-loja","Promoções"]},
