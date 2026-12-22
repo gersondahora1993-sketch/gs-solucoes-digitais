@@ -18,9 +18,6 @@ body{
 }
 
 :root{
-  --brand-primary:#3b82f6;
-  --brand-secondary:#8b5cf6;
-  --brand-accent:#a78bfa;
   --dark:#07090d;
   --darker:#050710;
   --card:#0d131b;
@@ -28,7 +25,8 @@ body{
   --border:#2a3a4f;
   --text:#eef2f7;
   --text-muted:#8b96a8;
-  --success:#22c55e;
+  --success:#22c55e;  /* Verde principal */
+  --primary-green:#1e8e3f; /* Verde mais escuro */
   --radius:14px;
   --radius-sm:10px;
 }
@@ -85,7 +83,7 @@ body{
 }
 .links a:hover{color:#fff}
 
-/* Btns */
+/* Btns - Verde principal */
 .btn{
   display:inline-block;
   padding:12px 20px;
@@ -102,12 +100,12 @@ body{
 .btn-wa:hover{
   background:#16a34a
 }
-.btn-indigo{
-  background:var(--brand-primary);
+.btn-primary{
+  background:var(--success);
   color:#fff
 }
-.btn-indigo:hover{
-  background:var(--brand-secondary)
+.btn-primary:hover{
+  background:var(--primary-green)
 }
 .btn-ghost{
   border:1px solid var(--border);
@@ -115,15 +113,15 @@ body{
   background:transparent
 }
 .btn-ghost:hover{
-  border-color:var(--brand-primary);
-  color:var(--brand-primary)
+  border-color:var(--success);
+  color:var(--success)
 }
 .big{
   padding:16px 28px;
   font-size:16px
 }
 
-/* Hero duas colunas */
+/* Hero */
 .hero{
   padding:80px 0 40px;
   background:var(--darker);
@@ -151,12 +149,6 @@ body{
   font-size:42px;
   line-height:1.1;
   margin-bottom:20px
-}
-.hero .grad{
-  background:linear-gradient(90deg,var(--brand-primary),var(--brand-secondary));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent
 }
 .hero .sub{
   color:#a3a8bb;
@@ -193,7 +185,7 @@ body{
   margin:0 auto 24px;
   border-radius:50%;
   object-fit:cover;
-  border:3px solid var(--brand-primary);
+  border:3px solid var(--success);
   background:#0f172a
 }
 .profile-info .profile-name{
@@ -249,7 +241,7 @@ body{
 }
 .skill-card:hover{
   transform:translateY(-4px);
-  border-color:var(--brand-primary)
+  border-color:var(--success)
 }
 .skill-card .skill-icon{
   font-size:32px;
@@ -300,9 +292,9 @@ body{
 }
 #projetos .filters button.on,
 #projetos .filters button:hover{
-  background:var(--brand-primary);
+  background:var(--success);
   color:#fff;
-  border-color:var(--brand-primary)
+  border-color:var(--success)
 }
 #projetos .grid{
   display:grid;
@@ -388,22 +380,10 @@ body{
   display:flex;
   justify-content:flex-end
 }
-/* Classes de cor de preview por segmento */
-.project-card.card-logistica .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-marketing .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-estoque .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-financeiro .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-compras .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-projetos .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-
-/* Botão widthfull dentro do card */
 .project-card .footer .btn{
   width:100%;
-  justify-content:center;
-  padding:10px 16px;
-  font-size:13px
+  justify-content:center
 }
-.project-card .footer .btn svg{margin-left:6px}
 
 /* Cores por segmento (preview bg) */
 .project-card.card-logistica .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
@@ -429,6 +409,6 @@ body{
 /* Focus visível */
 a:focus-visible,
 button:focus-visible{
-  outline:2px solid var(--brand-primary);
+  outline:2px solid var(--success);
   outline-offset:2px
 }
