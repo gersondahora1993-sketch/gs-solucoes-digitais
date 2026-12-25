@@ -406,6 +406,81 @@ body{
   .skills-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 }
 
+/* Card GS Atende IA */
+#atende-ia{
+  margin-bottom:40px
+}
+.atende-ia-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius var(--radius);
+  overflow:hidden;
+  margin-bottom:24px;
+  animation:fadeInUp .6s ease
+}
+.atende-ia-card .atende-ia-header{
+  background:linear-gradient(135deg,var(--primary-green),var(--success));
+  color:#fff;
+  padding:20px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+}
+.atende-ia-card .atende-ia-header h3{
+  font-size:22px;
+  font-weight:700
+}
+.atende-ia-card .atende-ia-header .subtitulo{
+  font-size:13px;
+  opacity:.9;
+  text-transform:uppercase
+}
+.atende-ia-card .descricao{
+  padding:0 24px 20px;
+  color:var(--text-muted);
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:20px
+}
+.atende-ia-card .preco{
+  background:var(--success);
+  color:#fff;
+  padding:12px 24px;
+  text-align:center;
+  font-weight:700;
+  font-size:15px;
+  margin-bottom:16px
+}
+.atende-ia-card .selo-em-bruto{
+  position:absolute;
+  top:12px;
+  right:12px;
+  background:var(--success);
+  color:#fff;
+  padding:4px 8px;
+  border-radius var(--radius-sm);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase
+}
+.atende-ia-card .btn-primary.w-100{
+  width:100%;
+  justify-content:center;
+  padding:12px;
+  margin-top:12px
+}
+@media(max-width:768px){
+  .atende-ia-card{
+    padding:16px
+  }
+  .atende-ia-card .atende-ia-header{
+    padding:16px
+  }
+  .atende-ia-card .preco{
+    padding:10px
+  }
+}
+
 /* Focus visível */
 a:focus-visible,
 button:focus-visible{

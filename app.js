@@ -1,5 +1,10 @@
 const WA = "https://wa.me/5522997870184?text=";
 
+// CONSTANTE DE CONTROLE DE LANÇAMENTO
+// Se ler a chave VITE_LAUNCH_ENABLED do sistema GS Atende IA, descomente a linha abaixo e seta para true
+// Se não conseguir ler, manter false (padrão). O portfólio vai conferir isto e mostrar/ocultar o selo automaticamente.
+const ATENDE_IA_LANCADO = false; // TODO: Gerson alterar para true quando lançar
+
 // Dados dos projetos/segmentos - estrutura tipada com preview, title, description, detailsUrl
 const projects = [
   // Segmentos com dashboards ativos (subdomínios)
@@ -101,6 +106,44 @@ function render(){
 
 renderFilters();
 render();
+
+// --- CONTROLE DO CARD GS ATENDE IA ---
+const atendeiaCard = document.getElementById('atende-ia');
+const atendeiaLink = document.getElementById('atende-ia-link');
+const seloEmBrevo = document.querySelector('.selo-em-bruto');
+
+if (atendeiaCard) {
+  // Se o lançamento já estiver liberado, remove o selo e garante o link funcionando
+  if (ATENDE_IA_LANCADO) {
+    if (seloEmBrevo) seloEmBrevo.remove();
+    // O link já aponta para a página de cadastro, nada mais precisa fazer
+  } else {
+    // Lançamento desligado: mostra selo "Em breve" e garante que o link NÃO abra cadastro automático
+    // (O link já existe no HTML, mas pode adicionar um aviso ou desabilitar temporarily)
+    atendeiaLink.setAttribute('data-lancado', 'false');
+    // Manter o selo visível
+  }
+  
+  // Click no card: abre a página do produto
+  atendeiaCard.addEventListener('click', (e) => {
+    // Impede ação padrão se houver algum elemento interno
+    e.stopPropagation();
+    // Always opens the product page - the landing page handles the launch state
+    window.location.href = atendeiaLink.href;
+  });
+  
+  // Responsivo: ajustar height do card em mobile
+  function ajustarHeight() {
+    const width = window.innerWidth;
+    if (width < 768) {
+      atendeiaCard.style.gridTemplateRows = 'auto';
+    } else {
+      atendeiaCard.style.gridTemplateRows = 'initial';
+    }
+  }
+  ajustarHeight();
+  window.addEventListener('resize', ajustarHeight);
+}
 
 // Marquee inicial - apenas texto das categorias ativas
 document.getElementById('track').innerHTML = "💈 BARBEARIA &nbsp;•&nbsp; 🐾 PETSHOP &nbsp;•&nbsp; 💪 PERSONAL &nbsp;•&nbsp; ❄️ CLIMA &nbsp;•&nbsp; 📊 ESPORTE &nbsp;•&nbsp; ".repeat(2);
