@@ -6,15 +6,23 @@
 body{
   font-family:Inter,system-ui,Arial;
   background:#07090d;
-  color:#eef2f7
+  color:#eef2f7;
+  overflow-x:hidden
 }
 .wrap{
   max-width:1200px;
   margin:0 auto;
-  padding:0 24px
+  padding:0 24px;
+  overflow-x:hidden
 }
 @media(max-width:1300px){
   .wrap{padding:0 20px}
+}
+
+img{
+  max-width:100%;
+  height:auto;
+  display:block
 }
 
 :root{
@@ -180,13 +188,8 @@ body{
   text-align:center
 }
 .profile-img{
-  width:180px;
-  height:180px;
-  margin:0 auto 24px;
-  border-radius:50%;
-  object-fit:cover;
-  border:3px solid var(--success);
-  background:#0f172a
+  width:140px;
+  height:140px
 }
 .profile-info .profile-name{
   font-size:20px;
@@ -402,9 +405,7 @@ body{
   .hero-grid{grid-template-columns:1fr}
   .nav-in{padding:14px 20px}
   .links{display:none}
-  .profile-img{width:140px; height:140px}
   .skills-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-}
 
 /* Card GS Atende IA */
 #atende-ia{
