@@ -5,8 +5,8 @@
 }
 body{
   font-family:Inter,system-ui,Arial;
-  background:#07090d;
-  color:#eef2f7;
+  background:#050806;
+  color:#f4f7f5;
   overflow-x:hidden; position:relative
 }
 .wrap{
@@ -20,17 +20,18 @@ body{
 }
 
 :root{
-  --dark:#07090d;
-  --darker:#050710;
-  --card:#0d131b;
-  --card-hover:#141c28;
-  --border:#2a3a4f;
-  --text:#eef2f7;
-  --text-muted:#8b96a8;
+  --dark:#050806;
+  --darker:#020504;
+  --card:#0d1410;
+  --card-hover:#111a15;
+  --border:#1f2d3a;
+  --text:#f4f7f5;
+  --text-muted:#9fb3a6;
   --success:#22c55e;
-  --primary-green:#1e8e3f;
-  --radius:14px;
-  --radius-sm:10px;
+  --primary-green:#10b981;
+  --accent-green:#059669;
+  --radius:12px;
+  --radius-sm:8px;
 }
 
 /* ======================
@@ -45,12 +46,11 @@ img{
   width:48px;
   height:48px;
 }
-
-/* Logo da imagem - mantido pequeno para mobile */
 .logo-img{
   width:48px;
   height:48px;
-  display:block
+  display:block;
+  object-fit:contain;
 }
 
 /* ======================
@@ -79,22 +79,22 @@ img{
 .btn-menu.open span:nth-child(3){transform:rotate(-45deg) translate(7px,-6px)}
 
 /* ======================
-   NAVEGAÇÃO MOBILE-FIRST
+   NAVEGAÇÃO COM GLASSMORPHISM
    ====================== */
 .nav{
   position:sticky;
   top:0;
-  z-index:10;
-  background:rgba(7,9,13,.9);
-  backdrop-filter:blur(12px);
+  z-index:100;
+  background:rgba(5,8,6,.8);
+  backdrop-filter:blur(20px);
   border-bottom:1px solid var(--border);
-  padding:12px 0
+  padding:14px 0
 }
 .nav-in{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:12px 16px;
+  padding:0 16px;
   flex-wrap:wrap;
   gap:12px
 }
@@ -103,16 +103,8 @@ img{
   align-items:center;
   gap:10px
 }
-.logo{
-  width:40px;
-  height:40px;
-  border-radius:10px;
-  display:grid;
-  place-items:center;
-  font-weight:800;
-  font-size:16px;
-  background:linear-gradient(135deg,#1e293b,#0f172a);
-  color:#e2e8f0
+.brand img.logo-img{
+  margin-right:8px;
 }
 .brand strong{
   display:block;
@@ -121,7 +113,7 @@ img{
 }
 .brand span{
   font-size:9px;
-  color:#64748b
+  color:var(--text-muted)
 }
 .links{
   display:none; /* Escondido por padrão em mobile */
@@ -129,49 +121,58 @@ img{
   width:100%;
   background:var(--card);
   border:1px solid var(--border);
-  padding:12px;
+  padding:16px;
   position:absolute;
   top:100%;
   left:0;
   z-index:5;
   max-height:0;
-  overflow:hidden; max-height:40vh;
-  transition:max-height .3s ease
+  overflow:hidden;
+  transition:max-height .3s ease;
+  margin-top:8px
 }
 .links.open{
-  max-height:200px
+  max-height:400px
 }
 .links a{
-  color:#cbd5e1;
+  color:var(--text-muted);
   text-decoration:none;
   font-size:14px;
   padding:8px 0;
   width:100%;
 }
-.links a:hover{color:#fff}
+.links a:hover{color:var(--success)}
 .links a.whatsapp{
   border-top:1px solid var(--border);
-  padding-top:8px
+  padding-top:8px;
+  color:var(--success)
 }
+.links a.whatsapp:hover{color:var(--primary-green)}
 
 @media(max-width:768px){
   .nav-in{
-    padding:12px 16px
+    padding:14px 16px
   }
   .links{
     display:flex;
     position:relative;
     max-height:none;
-    background:transparent
+    background:transparent;
+    margin:0
   }
   .links a{
     display:block;
     border:none;
-    padding:4px 0
+    padding:4px 0;
+    color:var(--text)
   }
   .links a.whatsapp{
     border:none;
-    padding-top:0
+    padding-top:0;
+    color:var(--success)
+  }
+  .links a.whatsapp:hover{
+    color:var(--primary-green)
   }
 }
 
@@ -217,14 +218,15 @@ img{
    HERO MOBILE-FIRST
    ====================== */
 .hero{
-  padding:40px 0 20px;
+  padding:50px 0 30px;
   background:var(--darker);
-  overflow:hidden; max-height:40vh
+  overflow:hidden; max-height:45vh;
+  position:relative
 }
 .hero-grid{
   display:grid;
   grid-template-columns:1fr;
-  gap:24px;
+  gap:30px;
   align-items:center;
   max-width:1200px;
   margin:0 auto
@@ -233,16 +235,17 @@ img{
   background:var(--card);
   border:1px solid var(--border);
   color:#9fafc5;
-  padding:8px 12px;
+  padding:10px 16px;
   border-radius var(--radius-sm);
-  font-size:10px;
+  font-size:11px;
   display:inline-block;
-  margin-bottom:16px
+  margin-bottom:20px
 }
 .hero h1{
-  font-size:32px;
-  line-height:1.2;
-  margin-bottom:16px
+  font-size:36px;
+  line-height:1.3;
+  margin-bottom:20px;
+  letter-spacing:-.5px
 }
 .hero .grad{
   background:linear-gradient(90deg,var(--success),var(--primary-green));
@@ -251,26 +254,44 @@ img{
   color:transparent
 }
 .hero .sub{
-  color:#a3a8bb;
-  font-size:15px;
-  line-height:1.5;
-  margin-bottom:24px
+  color:var(--text-muted);
+  font-size:16px;
+  line-height:1.6;
+  margin-bottom:28px;
+  max-width:85%
 }
 .hero .cta{
   display:flex;
   flex-direction:column;
-  gap:12px;
-  margin-bottom:20px
+  gap:16px;
+  align-items:flex-start;
+  margin-bottom:30px
 }
 @media(max-width:768px){
   .hero .cta{
-    flex-direction:row
+    flex-direction:row;
+    align-items:center
   }
 }
 @media(max-width:480px){
   .hero h1{
-    font-size:28px
+    font-size:30px
   }
+  .hero .sub{
+    font-size:14px
+  }
+}
+
+/* Gradiente diagonal no background hero */
+.hero::before{
+  content:'';
+  position:absolute;
+  top:0;
+  right:0;
+  width:50%;
+  height:50%;
+  background:linear-gradient(135deg,rgba(34,197,94,.15), transparent);
+  pointer-events:none
 }
 
 /* Profile card no hero */
@@ -427,12 +448,12 @@ img{
   }
 }
 
-/* Card de segmento - NOVO FORMATO */
+/* Card de segmento - FORMATO DARK TECH */
 .project-card{
   background:var(--card);
   border:1px solid var(--border);
   border-radius var(--radius);
-  overflow:hidden; max-height:40vh;
+  overflow:hidden; max-height:45vh;
   max-width:100%;
   transition:transform .2s ease, box-shadow .2s ease;
   display:flex;
@@ -441,19 +462,29 @@ img{
 }
 .project-card:hover{
   transform:translateY(-4px);
-  box-shadow:0 15px 30px rgba(0,0,0,.2)
+  box-shadow:0 25px 50px rgba(0,0,0,.4), 0 0 30px rgba(34, 197, 94, 0.15)
 }
 .project-card .preview{
-  height:140px;
-  background:linear-gradient(135deg,#1e293b,#0f172a);
+  height:150px;
+  background:linear-gradient(135deg,#0d1410, #111a15);
   position:relative;
-  overflow:hidden; max-height:40vh;
+  overflow:hidden;
   display:flex;
   align-items:center;
   justify-content:center;
   color:var(--text-muted);
   font-size:11px;
-  padding:8px
+  padding:12px
+}
+.project-card .preview span{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+  background:rgba(34,197,94,0.2);
+  padding:2px 6px;
+  border-radius var(--radius-sm);
+  font-size:9px
 }
 .project-card .preview::after{
   content:'';
@@ -461,60 +492,57 @@ img{
   bottom:0;
   left:0;
   right:0;
-  height:35%;
-  background:linear-gradient(to top,rgba(0,0,0,0.8),transparent);
+  height:40%;
+  background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);
   pointer-events:none
 }
-.project-card .preview span{
-  white-space:nowrap;
-  overflow:hidden; max-height:40vh;
-  text-overflow:ellipsis;
-  max-width:100%
-}
 .project-card .body{
-  padding:12px
+  padding:20px
 }
 .project-card .body .title{
-  font-size:14px;
+  font-size:15px;
   font-weight:700;
-  margin-bottom:4px;
-  color:#f8fafc
+  margin-bottom:8px;
+  color:#f4f7f5
 }
 .project-card .body .desc{
-  font-size:11px;
-  line-height:1.4;
-  color:#8b96a8;
+  font-size:12px;
+  line-height:1.5;
+  color:#9fb3a8;
   display:-webkit-box;
   -webkit-line-clamp:3;
   -webkit-box-orient:vertical;
-  overflow:hidden; max-height:40vh
+  overflow:hidden
 }
 .project-card .footer{
-  padding-top:8px;
+  padding-top:12px;
   border-top:1px solid var(--border);
-  margin-top:8px;
+  margin-top:12px;
   display:flex;
   justify-content:flex-end
 }
 .project-card .footer .btn{
   width:100%;
   justify-content:center;
-  padding:8px 10px;
-  font-size:11px
+  padding:10px 14px;
+  font-size:12px
 }
 
-/* Cores por segmento */
-.project-card.card-logistica .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-marketing .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-estoque .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-financeiro .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-compras .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
-.project-card.card-projetos .preview{background:linear-gradient(135deg,#1e293b,#0f172a)}
+/* Cores por segmento com glow verde */
+.project-card.card-logistica .preview{background:linear-gradient(135deg,#0d1410, #111a15); box-shadow:0 0 25px rgba(34, 197, 94, 0.2)}
+.project-card.card-marketing .preview{background:linear-gradient(135deg,#0d1410, #111a15); box-shadow:0 0 25px rgba(34, 197, 94, 0.2)}
+.project-card.card-estoque .preview{background:linear-gradient(135deg,#0d1410, #111a15); box-shadow:0 0 25px rgba(34, 197, 94, 0.2)}
+.project-card.card-financeiro .preview{background:linear-gradient(135deg,#0d1410, #111a15); box-shadow:0 0 25px rgba(34, 197, 94, 0.2)}
+.project-card.card-compras .preview{background:linear-gradient(135deg,#0d1410, #111a15); box-shadow:0 0 25px rgba(34, 197, 94, 0.2)}
+.project-card.card-projetos .preview{background:linear-gradient(135deg,#0d1410, #111a15); box-shadow:0 0 25px rgba(34, 197, 94, 0.2)}
 
-@media(max-width:768px){
-  .project-card{
-    margin-bottom:16px
-  }
+/* Estados de filtro ativo */
+.project-card.filters-on{animation:filterIn .3s ease forwards}
+
+/* Keyframes para animação de filtro */
+@keyframes filterIn{
+  from{opacity:0; transform:scale(0.95)}
+  to{opacity:1; transform:scale(1)}
 }
 
 /* ======================
@@ -619,5 +647,3 @@ button:focus-visible{
   outline:2px solid var(--success);
   outline-offset:2px
 }
-
-
