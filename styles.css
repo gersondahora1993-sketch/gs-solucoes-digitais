@@ -46,6 +46,13 @@ img{
   height:48px;
 }
 
+/* Logo da imagem - mantido pequeno para mobile */
+.logo-img{
+  width:48px;
+  height:48px;
+  display:block
+}
+
 /* ======================
    BOTÃO MENU MOBILE
    ====================== */
