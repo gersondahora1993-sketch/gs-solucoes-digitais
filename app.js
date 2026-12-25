@@ -153,3 +153,15 @@ document.getElementById('copyBio').onclick = () => {
   const bio = "⚡ GS Soluções Digitais\n🚀 Dashboards p/ gestão, loja, barbearia, pet e + \n📲 Demonstração gratuita 👇\nhttps://gssolucoesdigitaisapp.com.br";
   navigator.clipboard.writeText(bio); alert("Bio copiada! Cola no Instagram/TikTok.");
 };
+
+// --- Mobile Menu Toggle ---
+const menuBtn = document.getElementById('menu-btn');
+const mobileNav = document.getElementById('mobile-nav');
+let menuOpen = false;
+
+menuBtn.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileNav.classList.toggle('open', menuOpen);
+  menuBtn.setAttribute('aria-expanded', menuOpen);
+  menuBtn.setAttribute('aria-label', menuOpen ? 'Fechar menu' : 'Abrir menu');
+});
