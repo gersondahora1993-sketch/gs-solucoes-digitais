@@ -225,29 +225,28 @@ img{
   isolation:isolate
 }
 
-/* Arte anime GS como camada de fundo decorativa do Hero */
+/* Fundo ambiente discreto em preto/verde (sem competir com o personagem em destaque) */
 .hero::before{
   content:'';
   position:absolute;
   inset:0;
-  background-image:url('assets/hero-anime-gs.webp');
-  background-size:cover;
-  background-position:center 20%;
-  background-repeat:no-repeat;
-  opacity:.6;
-  filter:saturate(1.05) contrast(1.05);
+  background:
+    radial-gradient(ellipse at 78% 32%,rgba(34,197,94,.18),transparent 55%),
+    radial-gradient(ellipse at 12% 18%,rgba(16,185,129,.09),transparent 48%),
+    linear-gradient(135deg,#050806 0%,#020504 60%,#06120c 100%);
+  opacity:1;
   pointer-events:none;
   z-index:-2
 }
 
-/* Overlay em gradiente preto/verde para contraste forte dos textos e métricas */
+/* Overlay leve para leitura dos textos, sem escurecer o painel do personagem */
 .hero::after{
   content:'';
   position:absolute;
   inset:0;
   background:
-    linear-gradient(90deg,rgba(5,8,6,.97) 0%,rgba(5,8,6,.88) 40%,rgba(5,8,6,.45) 75%,rgba(5,8,6,.25) 100%),
-    linear-gradient(180deg,rgba(5,8,6,.35) 0%,rgba(5,8,6,0) 40%,rgba(5,8,6,.75) 100%);
+    linear-gradient(90deg,rgba(5,8,6,.86) 0%,rgba(5,8,6,.58) 48%,rgba(5,8,6,.22) 100%),
+    linear-gradient(180deg,rgba(5,8,6,.16) 0%,rgba(5,8,6,0) 35%,rgba(5,8,6,.5) 100%);
   pointer-events:none;
   z-index:-1
 }
@@ -302,9 +301,9 @@ img{
   max-width:100%;
   padding:28px 26px;
   border-radius:16px;
-  background:rgba(13,20,16,0.86);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
+  background:rgba(13,20,16,0.74);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
   border:1px solid rgba(34,197,94,0.28);
   box-shadow:0 20px 50px rgba(0,0,0,0.55)
 }
@@ -402,6 +401,66 @@ img{
   line-height:1.35;
   overflow-wrap:break-word
 }
+.hero-card .badge{
+  align-self:flex-start
+}
+
+/* Painel principal do personagem GS */
+.hero-character{
+  position:relative;
+  width:100%;
+  max-width:100%;
+  height:clamp(260px,45vh,380px);
+  margin:0;
+  overflow:hidden;
+  border-radius:18px;
+  border:1px solid rgba(34,197,94,0.35);
+  background:#050806;
+  box-shadow:0 18px 44px rgba(0,0,0,0.55), 0 0 32px rgba(34,197,94,0.16);
+  pointer-events:none;
+  isolation:isolate
+}
+.hero-character-img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  object-fit:cover;
+  object-position:center 16%
+}
+/* Vinheta leve apenas nas bordas, preservando rosto e celular */
+.hero-character::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(5,8,6,0) 55%,rgba(5,8,6,0.42) 100%),
+    linear-gradient(180deg,rgba(5,8,6,0.16) 0%,rgba(5,8,6,0) 16%,rgba(5,8,6,0) 82%,rgba(5,8,6,0.35) 100%)
+}
+@media(min-width:960px){
+  .hero-grid{
+    grid-template-columns:minmax(0,1.12fr) minmax(300px,0.88fr);
+    gap:24px 28px;
+    align-items:stretch
+  }
+  .hero-card{
+    display:flex;
+    flex-direction:column;
+    justify-content:center
+  }
+  .hero-character{
+    height:100%;
+    min-height:540px;
+    max-height:680px
+  }
+  .profile-card{
+    grid-column:1/-1
+  }
+}
 .hero .cta{
   display:flex;
   flex-direction:column;
@@ -463,18 +522,23 @@ img{
   }
 }
 
-/* Hero responsivo: arte mais suave e overlay mais forte no mobile */
+/* Hero responsivo: personagem contido e overlay mais suave no mobile */
 @media(max-width:768px){
   .hero{
     max-height:none;
     padding:36px 0 26px
   }
   .hero::before{
-    opacity:.22;
-    background-position:center top
+    opacity:.65
   }
   .hero::after{
-    background:linear-gradient(180deg,rgba(5,8,6,.9) 0%,rgba(5,8,6,.92) 55%,rgba(5,8,6,.98) 100%)
+    background:linear-gradient(180deg,rgba(5,8,6,.82) 0%,rgba(5,8,6,.86) 55%,rgba(5,8,6,.94) 100%)
+  }
+  .hero-character{
+    height:clamp(240px,42vh,340px)
+  }
+  .hero-character-img{
+    object-position:center 12%
   }
 }
 
